@@ -499,7 +499,7 @@ table.fitp{font-size:12px;width:100%}table.fitp th,table.fitp td{padding:6px 4px
     <button role="tab" class="prod" id="tab-cr" aria-selected="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c0-2 1-3 3-3h3l2-4 3 2c2 1 4 2 6 2 2 0 3 1 3 3v2H3z"/><path d="M3 19h18"/></svg><span><b>ผ้าใบ 205-R</b></span></button>
     <button role="tab" id="tab-r" aria-selected="false" hidden style="display:none"><span>รับเข้าโกดังพี่ชุมพร</span></button>
   </div>
-    <div class="ver">เวอร์ชัน 24 ต.ค. 69 (แก้ไขรอบ 292)<br><a href="#" id="chg-key" style="color:inherit;font-size:11px">เปลี่ยนรหัสบันทึก</a><br><button type="button" id="skin-sw">ธีม: เย็น ⇄ สดใส</button></div>
+    <div class="ver">เวอร์ชัน 24 ต.ค. 69 (แก้ไขรอบ 293)<br><a href="#" id="chg-key" style="color:inherit;font-size:11px">เปลี่ยนรหัสบันทึก</a><br><button type="button" id="skin-sw">ธีม: เย็น ⇄ สดใส</button></div>
 </nav>
 <div class="wrap">
   <header>
@@ -5598,6 +5598,14 @@ $("rm-body").addEventListener("click",e=>{const pl=e.target.closest("[data-rcpl]
   b.addEventListener("focusout",hide);
   b.addEventListener("click",e=>{const c=e.target.closest(".rcday");if(!c)return;if(cur===c)hide();else open(c)});
   addEventListener("scroll",hide,true);addEventListener("resize",hide)})();
+function rcDaySheet(m){const ds=Object.keys(FGD).filter(d=>d.slice(0,7)===m).sort(),nS=SIZES.length,wk=d=>["อา","จ","อ","พ","พฤ","ศ","ส"][new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8)).getDay()];
+  const cols=PTPL.map(r=>({n:r[1],a:ds.map(d=>{const a=(FGD[d]&&FGD[d][r[0]])||[];return SIZES.map((z,i)=>a[i]||0)})})).filter(c=>cT(c.a.map(cT))>0),ix=ds.map((d,j)=>j).filter(j=>cT(cols.map(c=>cT(c.a[j])))>0);
+  if(!cols.length||!ix.length)return null;const nd=ix.length,rows=[["ผลิตจริงเข้าโกดังพี่ชุมพร "+thM(m)+" สรุปรายวัน แต่ละสี × เบอร์ (หน่วย: คู่)"],[],["สี / เบอร์"].concat(ix.map(j=>(+ds[j].slice(8))+" "+wk(ds[j])),["รวม"])],tot=[],cr=[];
+  cols.forEach(c=>{const R=rows.length+1,sz=SIZES.map((z,i)=>i).filter(i=>cT(ix.map(j=>c.a[j][i]))>0),vals=ix.map(j=>cT(c.a[j])),tv=cT(vals);
+    tot.push(rows.length);cr.push(R);rows.push([c.n].concat(vals.map((v,k)=>sz.length?SUMC(k+2,R+1,R+sz.length,v):v),[SUMR(R,2,nd+1,tv)]));
+    sz.forEach((i,q)=>{const v=ix.map(j=>c.a[j][i]),RR=R+1+q;rows.push(["   เบอร์ "+SIZES[i]].concat(v,[SUMR(RR,2,nd+1,cT(v))]))})});
+  const dt=ix.map(j=>cT(cols.map(c=>cT(c.a[j]))));tot.push(rows.length);rows.push(["รวมทุกสี"].concat(dt.map((v,k)=>FX(cr.map(R=>colL(k+2)+R).join("+"),v)),[FX(cr.map(R=>colL(nd+2)+R).join("+"),cT(dt))]));
+  return{name:thM(m).replace(".","").slice(0,22)+" รายวัน",rows,hdr:[2],tot,w1:26,w:9,freeze:3}}
 cgXlBtn($("x-rcmon"),"xl-rcm",async()=>{const M=rcMonData(),my=Object.keys(M).sort().filter(m=>m.slice(0,4)===RCM.y);if(!my.length)cgNone();
   const cols=PTPL.filter(r=>my.some(m=>cT(M[m].c[r[0]]||cZ())>0)),n=cols.length,rows=[["ผลิตจริงเข้าโกดังพี่ชุมพร รายเดือน ปี "+(+RCM.y+543)+" (หน่วย: คู่)"],[],["เดือน"].concat(cols.map(r=>r[1]),["รวม","วันที่บันทึก"])];
   my.forEach(m=>{const v=cols.map(r=>cT(M[m].c[r[0]]||cZ())),R=rows.length+1;rows.push([thM(m)].concat(v,[SUMR(R,2,n+1,cvSum1(v)),M[m].days]))});
@@ -5618,7 +5626,7 @@ cgXlBtn($("x-rcmon"),"xl-rcm",async()=>{const M=rcMonData(),my=Object.keys(M).so
       rw.forEach((x,k)=>{const R=rr.length+1,PR=p0+k;rr.push([x.n].concat(SIZES.map((z,i)=>FX("MAX(0,"+CL(i)+PR+"-SUMIF($A$4:$A$"+n1+",$A"+R+","+CL(i)+"$4:"+CL(i)+"$"+n1+"))",x.sf[i])),[SUMR(R,2,nS+1,cT(x.sf))]))});
       tt.push(rr.length);rr.push(["รวมค้างผลิต"].concat(SIZES.map((z,i)=>SUMC(i+2,q0,q0+rw.length-1,rw.reduce((a,x)=>a+x.sf[i],0))),[SUMC(nS+2,q0,q0+rw.length-1,rw.reduce((a,x)=>a+cT(x.sf),0))]));
       rr.push(["* ค้างผลิต = แผน − ผลิตจริง รายเบอร์ · เบอร์ที่ผลิตเกินแผนแสดง 0 (ไม่นำไปหักกับเบอร์อื่น)"])}
-    sh.push({name:thM(m).replace(".","").slice(0,31),rows:rr,hdr:hd,tot:tt,w1:16,w:11})});
+    sh.push({name:thM(m).replace(".","").slice(0,31),rows:rr,hdr:hd,tot:tt,w1:16,w:11});const dsh=rcDaySheet(m);if(dsh)sh.push(dsh)});
   await cgXlBook(sh,"ผลิตจริงเข้าโกดังพี่ชุมพร_"+RCM.y+".xlsx")});
 /* ---------- Dashboard: รับเข้าโกดังจริง เทียบแผ่นยาง และแผนผลิต ---------- */
 const RCC={plan:"#8fa3b8",asm:"#ffb020",act:"#19c38b"};
