@@ -844,8 +844,8 @@ table.fitp{font-size:12px;width:100%}table.fitp th,table.fitp td{padding:6px 4px
     <div class="panel" id="x-plist" hidden><h2>แผนผลิตที่บันทึกไว้</h2><div class="note">แยกตามปี (แสดงเฉพาะปีที่มีแผน) กดที่ปีเพื่อดูแต่ละเดือน กดที่เดือนเพื่อดูรายละเอียดสี × เบอร์ ดาวน์โหลด Excel ได้ทั้งปีหรือรายเดือน</div><div id="xp-list"></div></div>
     <div class="panel" id="x-steam" hidden><h2>นำเข้าแผนประกอบยาง</h2><div class="note">เลือกไฟล์ Excel "ยอดนึ่งรองเท้าฟองน้ำ ประจำวัน" ที่ได้จากโรงงาน เลือกได้ทีละหลายไฟล์ (1 ไฟล์ = 1 วัน) แล้วตรวจตัวอย่างก่อนกดบันทึก</div><div id="x-steam-slot"></div></div>
     <div class="panel" id="x-sales" hidden><h2>ยอดขายรายเดือน (คู่) แยกสี × เบอร์</h2><div class="note">เลือกเดือน แล้วกรอกยอดขายแต่ละสี × เบอร์ (ช่องว่าง = 0) · วางจาก Excel ได้: คลิกช่องแรกแล้ว Ctrl+V (copy ทีละแถวหรือหลายแถว ถ้ามีคอลัมน์ รวม ระบบข้ามให้) · กดลูกศรหรือ Enter เพื่อเลื่อนช่อง · บันทึกซ้ำเดือนเดิมจะเขียนทับทั้งเดือน</div>
-      <div class="row" style="align-items:flex-end"><div style="min-width:170px"><span class="lbl">เดือน</span><input type="month" id="sl-month"></div><button class="btn" id="sl-save" type="button">บันทึกยอดขายเดือนนี้</button><button class="btn ghost" id="sl-clear" type="button">ล้างช่อง</button><button class="btn ghost" id="sl-imp" type="button">นำเข้าจาก Excel (หลายเดือน)</button><button class="btn ghost" id="sl-dash" type="button">ดู Dashboard</button><input type="file" id="sl-impf" accept=".xlsx" hidden><button class="btn ghost" id="sl-del" type="button" hidden style="color:var(--bad,#c62828);border-color:var(--bad,#c62828)">ลบข้อมูลเดือนนี้</button></div>
-      <div id="sl-msg" class="msg" hidden></div><div class="scroll" id="sl-g"></div>
+      <div class="row" style="align-items:flex-end"><div style="min-width:170px"><span class="lbl">เดือน</span><input type="month" id="sl-month"></div><button class="btn" id="sl-save" type="button">บันทึกยอดขายเดือนนี้</button><button class="btn ghost" id="sl-clear" type="button">ล้างช่อง</button><button class="btn ghost" id="sl-imp" type="button">นำเข้าจาก Excel (หลายเดือน)</button><button class="btn ghost" id="sl-dash" type="button">ดู Dashboard</button><input type="file" id="sl-impf" accept=".xlsx" hidden><button class="btn ghost" id="sl-imp3" type="button">นำเข้ายอดขายย้อนหลัง (ไฟล์สรุป 3 ปี)</button><input type="file" id="sl-impf3" accept=".xlsx" hidden><button class="btn ghost" id="sl-del" type="button" hidden style="color:var(--bad,#c62828);border-color:var(--bad,#c62828)">ลบข้อมูลเดือนนี้</button></div>
+      <div id="sl-msg" class="msg" hidden></div><div id="sl3-prev"></div><div class="scroll" id="sl-g"></div>
       <h3 style="margin:8px 0 0">ยอดขายที่บันทึกไว้</h3><div class="note">กดที่ปีเพื่อดูเดือน กดที่เดือนเพื่อดูตาราง สี × เบอร์ · ดาวน์โหลด Excel ได้ทั้งปีหรือรายเดือน</div><div id="sl-list"></div></div>
     <div class="panel" id="x-sldash" hidden><h2>Dashboard · ยอดขายเทียบเป้า</h2><div class="note">เปรียบเทียบยอดขายรายเดือนกับเป้าการขาย (ใส่เป้าที่ ข้อมูล › เป้าการขาย) · เอาเมาส์ชี้ที่แท่งหรือช่องในตารางเพื่อดูตัวเลข · เลือกสีเดียวเพื่อดูเบอร์ของสีนั้นแทน</div>
       <div class="row" style="align-items:flex-end"><div style="min-width:170px"><span class="lbl">ดูยอดขายของ</span><select id="sd-y"></select></div><span hidden><select id="sd-from"></select><select id="sd-to"></select></span><div style="min-width:200px"><span class="lbl">สีที่ดู</span><select id="sd-col"></select></div><div style="min-width:300px"><span class="lbl">เทียบกับ</span><span style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;min-height:34px"><label style="display:flex;gap:5px;align-items:center;cursor:pointer"><input type="checkbox" id="sd-ct" checked>เป้าของปีนั้น</label><label style="display:flex;gap:5px;align-items:center;cursor:pointer"><input type="checkbox" id="sd-cp" checked>ยอดขายปี</label><span id="sd-cyw" style="display:inline-flex;gap:4px;flex-wrap:wrap"></span><label style="display:flex;gap:5px;align-items:center;cursor:pointer;margin-left:6px"><input type="checkbox" id="sd-qo">แสดงเฉพาะจำนวน</label></span></div></div>
@@ -2727,6 +2727,58 @@ $("sl-impf").onchange=async e=>{const f=e.target.files[0];if(!f)return;if(typeof
     await load();slMonthChanged();slMsg("นำเข้ายอดขาย "+n+" เดือนแล้ว รวม "+fmt(tot)+" คู่","ok")}
   catch(err){slMsg("นำเข้าไม่สำเร็จ: "+(err&&err.message||err),"warn")}
   $("sl-imp").disabled=false};
+/* นำเข้ายอดขายย้อนหลังจากไฟล์สรุปยอดขายแยกสีเบอร์ (หลายปี หลายเดือน) · ฟองน้ำ 200 + ผ้าใบ 205S / 205-R / 121-Z */
+const SL3F={"น้ำเงิน":"น้ำเงิน","เขียว":"เขียว","แดง":"แดง","เหลือง":"เหลือง","ขาว":"ขาว","ดำ":"ดำ","ดำ (ล้วน)":"ดำ","เทา":"เทา","สีดำ (หน้าขาว)":"ดำ/ขาว","เหลืองแดง":"เหลือง/แดง","Xmas green":"เขียว/แดง","Xmas red":"แดง/เขียว","Xmas หูเขียว":"เขียว/แดง","Xmas หูแดง":"แดง/เขียว","น้ำเงิน (ล้วน)":"น้ำเงิน/น้ำเงิน","แดง (ล้วน)":"แดง/แดง","โกโก้ (ล้วน)":"โกโก้ล้วน","พื้นดำ-หูน้ำเงิน":"น้ำเงิน/ดำ","พื้นดำ-หูเขียว":"เขียว/ดำ","พื้นดำ-หูแดง":"แดง/ดำ","พื้นดำ-หูเหลือง":"เหลือง/ดำ(พระ)","พื้นดำ-หูขาว":"ขาว/ดำ","พื้นดำ-หูเทา":"เทา/ดำ","พื้นดำ หูเหลือง(CV)":"เหลือง/ดำ"};
+function sl3FoamName(n){n=String(n==null?"":n).replace(/\s+/g," ").trim();if(!/^ฟองน้ำ 200/.test(n))return null;
+  if(/เกรด|\s[BCX]$|\(X\)|ชิ้นส่วน|หมูเด้ง|ชมพู/.test(n))return null;
+  if(/KFC/.test(n)){const m=n.match(/(\d+(?:\.\d+)?)\s*$/);return m?{k:"KFC",s:m[1]}:{bad:n}}
+  const b=n.replace(/^ฟองน้ำ 200[YK]?\s*/,""),m=b.match(/^(.*?)\s*(\d+(?:\.\d+)?)(?:\/\d+)?$/);if(!m)return {bad:n};
+  const col=m[1].replace(/^[\s\/\-]+|[\s\/\-]+$/g,""),k=SL3F[col];if(!k||!SIZES.includes(m[2]))return {bad:n};return{k,s:m[2]}}
+function sl3CvName(n){n=String(n==null?"":n).replace(/\s+/g," ").trim();const m=n.match(/^ผ้าใบ ?(205S|205-R|121-Z) (ขาว|ดำ|น้ำตาล|โกโก้)(?:\/\S+)? (\d{2})$/);if(!m)return null;
+  const sz=+m[3];if(sz<28||sz>49)return null;const md=m[1].replace("-",""),cl={"ขาว":"ขาว","ดำ":"ดำ","น้ำตาล":"นด"}[m[2]];if(!cl)return{skip:md+" "+m[2]};
+  const k=md+"-"+cl;if(!CVI.some(x=>x[0]===k))return{skip:md+" "+m[2]};return{k,i:sz-28}}
+function sl3Parse(wb){const cv=c=>{let v=c.value;if(v&&typeof v==="object"&&!(v instanceof Date)){if("result" in v)v=v.result;else if(v.richText)v=v.richText.map(t=>t.text).join("");else if("text" in v)v=v.text}return v},
+    F={},C={},skip={},bad={},add=(o,ym,k,i,n,len,v)=>{const a=(o[ym]=o[ym]||{})[k]=(o[ym][k]||new Array(len).fill(0));a[i]+=v};
+  wb.eachSheet(ws=>{const m=String(ws.name).trim().match(/^(25\d\d)$/);if(!m)return;const by=+m[1]-543;
+    ws.eachRow((row,r)=>{if(r<2)return;const nm=cv(row.getCell(3));if(!nm)return;const s=String(nm);
+      const f=sl3FoamName(s),c=f?null:sl3CvName(s);if(!f&&!c)return;
+      if(f&&f.bad){bad[f.bad]=1;return}if(c&&c.skip){skip[c.skip]=(skip[c.skip]||0)+1;return}
+      for(let mo=1;mo<=12;mo++){const raw=cv(row.getCell(4+mo)),v=typeof raw==="number"?raw:Number(String(raw==null?"":raw).replace(/,/g,""));if(!v||isNaN(v))continue;const ym=by+"-"+String(mo).padStart(2,"0");
+        if(f)add(F,ym,f.k,SIZES.indexOf(f.s),0,6,v);else add(C,ym,c.k,c.i,0,22,v)}})});
+  return{F,C,skip:Object.keys(skip),bad:Object.keys(bad)}}
+const sl3Sum=o=>Object.values(o).reduce((a,x)=>a+x.reduce((p,q)=>p+q,0),0);
+function sl3Same(a,b){const ks=new Set(Object.keys(a||{}).concat(Object.keys(b||{})));for(const k of ks){const x=(a||{})[k]||[],y=(b||{})[k]||[],n=Math.max(x.length,y.length);for(let i=0;i<n;i++)if((x[i]||0)!==(y[i]||0))return false}return true}
+let SL3=null;
+function sl3Plan(P){const exF=slData(),exC=cvAll("cvsale"),L=[];
+  Object.keys(P.F).sort().forEach(ym=>{const old=exF[ym],has=old&&Object.values(old).some(a=>a.some(x=>x)),st=!has?"new":sl3Same(P.F[ym],old)?"same":"diff";
+    L.push({g:"F",ym,data:P.F[ym],tot:sl3Sum(P.F[ym]),old:has?sl3Sum(old):0,st,on:st!=="diff"})});
+  Object.keys(P.C).sort().forEach(ym=>{const old=exC[ym+"-01"],has=old&&Object.values(old).some(a=>a.some(x=>x)),st=!has?"new":sl3Same(P.C[ym],old)?"same":"diff";
+    L.push({g:"C",ym,data:P.C[ym],tot:sl3Sum(P.C[ym]),old:has?sl3Sum(old):0,st,on:st!=="diff"})});
+  return L}
+function sl3Draw(){const box=$("sl3-prev");if(!SL3){box.innerHTML="";return}const L=SL3.L,T=(g,s)=>L.filter(x=>x.g===g&&(!s||x.st===s)).length;
+  const lbl={new:"เดือนใหม่ ยังไม่มีข้อมูล",same:"ตรงกับที่บันทึกไว้ (ทับได้)",diff:"ต่างจากที่บันทึกไว้"};
+  let h='<div class="note" style="margin-top:8px"><b>ตรวจไฟล์แล้ว:</b> ฟองน้ำ '+T("F")+' เดือน (ใหม่ '+T("F","new")+' · ตรง '+T("F","same")+' · ต่าง '+T("F","diff")+') · ผ้าใบ 3 รุ่นหลัก '+T("C")+' เดือน (ใหม่ '+T("C","new")+' · ตรง '+T("C","same")+' · ต่าง '+T("C","diff")+')'+
+   (SL3.skip.length?'<br>ไม่นำเข้า (แอปไม่มีชนิดนี้): '+escH(SL3.skip.join(", ")):"")+(SL3.bad.length?'<br>ฟองน้ำที่แมปสีไม่ได้ (ข้าม): '+escH(SL3.bad.join(" | ")):"")+
+   '<br>เดือนที่ "ต่างจากที่บันทึกไว้" ไม่ถูกติ๊กให้ — ติ๊กเองถ้าต้องการให้ไฟล์นี้ทับ · ยอดขายเป็นยอดสุทธิ (หักคืนสินค้าแล้ว) จึงอาจมีค่าติดลบบางช่อง</div>'+
+   '<div class="scroll" style="max-height:340px;overflow:auto"><table class="tpl"><thead><tr><th>นำเข้า</th><th>สินค้า</th><th>เดือน</th><th>ยอดในไฟล์ (คู่)</th><th>ที่บันทึกไว้ (คู่)</th><th style="text-align:left">ผลเทียบ</th></tr></thead><tbody>';
+  L.forEach((x,i)=>{h+='<tr><td><input type="checkbox" data-s3="'+i+'"'+(x.on?" checked":"")+'></td><td>'+(x.g==="F"?"ฟองน้ำ 200":"ผ้าใบ 205S/205-R/121-Z")+"</td><td>"+thM(x.ym)+"</td><td>"+fmt(x.tot)+"</td><td>"+(x.st==="new"?"–":fmt(x.old))+'</td><td style="text-align:left;color:'+(x.st==="diff"?"var(--warn)":"inherit")+'">'+lbl[x.st]+(x.st==="diff"?" (ต่าง "+fmt(x.tot-x.old)+" คู่)":"")+"</td></tr>"});
+  box.innerHTML=h+'</tbody></table></div><div class="row" style="margin-top:8px"><button class="btn" id="sl3-go" type="button">บันทึกที่เลือก</button><button class="btn ghost" id="sl3-x" type="button">ยกเลิก</button></div>';
+  box.querySelectorAll("input[data-s3]").forEach(c=>c.onchange=()=>{L[+c.dataset.s3].on=c.checked});$("sl3-x").onclick=()=>{SL3=null;sl3Draw()};$("sl3-go").onclick=sl3Save}
+async function sl3Save(){const todo=SL3.L.filter(x=>x.on);if(!todo.length){slMsg("ยังไม่ได้เลือกรายการ","warn");return}
+  const key=($("pf-key").value||"").trim()||fgKeySet(true);if(!key){slMsg("ใส่รหัสบันทึกก่อน","warn");return}
+  const sm=a=>a.reduce((x,y)=>x+y,0);let n=0;$("sl3-go").disabled=true;
+  try{for(const x of todo){slMsg("กำลังบันทึก "+(x.g==="F"?"ฟองน้ำ ":"ผ้าใบ ")+thM(x.ym)+" ("+(n+1)+"/"+todo.length+")…","");let rows=[],kd;
+      if(x.g==="F"){Object.keys(x.data).forEach(k=>{const v=x.data[k];if(v.some(z=>z))rows.push(["sales",k].concat(v,[sm(v)]))})}
+      else{kd="cvsale";CVI.forEach(it=>{const a=x.data[it[0]];if(!a)return;for(let c=0;c<4;c++){const v=a.slice(c*6,c*6+6);while(v.length<6)v.push(0);if(v.some(z=>z))rows.push([kd,it[0]+"#"+(c+1)].concat(v.map(z=>z||""),[sm(v)]))}})}
+      const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({type:"stock",key,date:x.ym+"-01",by:"",rows})}).then(q=>q.json());if(!r.ok)throw new Error(thM(x.ym)+": "+(r.error||"บันทึกไม่สำเร็จ"));n++}
+    await load();slMonthChanged();SL3=null;sl3Draw();slMsg("นำเข้ายอดขายย้อนหลังแล้ว "+n+" รายการ (ฟองน้ำ+ผ้าใบ)","ok")}
+  catch(err){slMsg("บันทึกได้ "+n+"/"+todo.length+" รายการ แล้วหยุด: "+(err&&err.message||err),"warn");const g=$("sl3-go");if(g)g.disabled=false}}
+$("sl-imp3").onclick=()=>{$("sl-impf3").value="";$("sl-impf3").click()};
+$("sl-impf3").onchange=async e=>{const f=e.target.files[0];if(!f)return;if(typeof ExcelJS==="undefined"){slMsg("โหลดตัวอ่าน Excel ไม่ได้","warn");return}
+  try{slMsg("กำลังอ่านไฟล์ (ไฟล์ใหญ่ รอสักครู่)…","");const wb=new ExcelJS.Workbook();await wb.xlsx.load(await f.arrayBuffer());const P=sl3Parse(wb);
+    if(!Object.keys(P.F).length&&!Object.keys(P.C).length){slMsg("ไม่พบข้อมูล: ต้องเป็นไฟล์ที่มีแท็บชื่อปี เช่น 2567 / 2568 / 2569 (คอลัมน์ C = ชื่อสินค้า, E–P = เดือน ม.ค.–ธ.ค.)","warn");return}
+    SL3={L:sl3Plan(P),skip:P.skip,bad:P.bad};slMsg("อ่านไฟล์แล้ว ตรวจรายการด้านล่าง แล้วกด บันทึกที่เลือก","ok");sl3Draw()}
+  catch(err){slMsg("อ่านไฟล์ไม่สำเร็จ: "+(err&&err.message||err),"warn")}};
 $("sl-clear").onclick=()=>{slFill(null);slMsg("ล้างช่องแล้ว (ยังไม่ได้บันทึก)","")};
 $("sl-save").onclick=async()=>{const m=$("sl-month").value;if(!m){slMsg("เลือกเดือนก่อน","warn");return}
   const g=slRead(),rows=[];PTPL.forEach((r,i)=>{if(g[i].some(x=>x))rows.push(["sales",r[0]].concat(g[i],[g[i].reduce((a,b)=>a+b,0)]))});
@@ -5530,8 +5582,8 @@ function rcMonDraw(){const box=$("rm-body");if(!box)return;const M=rcMonData(),m
     h+='<div class="cgsec">วันที่โหลดเข้าระบบแล้ว · '+thM(mm)+' ('+ld.length+' วัน)</div><div>'+(ld.length?ld.map(d=>chip(d,1,"",mm+"-"+String(d).padStart(2,"0"))).join(""):'<span class="note">ยังไม่มีข้อมูลรายวัน</span>')+'</div>';
     if(ms.length)h+='<div class="note" style="margin:6px 0 0">ยังไม่มีข้อมูล (ก่อนวันที่ '+last+'): '+ms.map(d=>chip(d+(new Date(y,mo-1,d).getDay()===0?" (อา.)":""),0,"ยังไม่มีข้อมูล")).join("")+'</div>';}}
   const dm=M[RCM.m].c,PP=rcPlan(RCM.m),pk=k=>PP&&PP.c[k]?PP.c[k].slice(0,6).map(x=>x||0):[0,0,0,0,0,0],showP=RCPL&&!!PP,dc=PTPL.filter(r=>cT(dm[r[0]]||cZ())>0||(showP&&pk(r[0]).some(x=>x>0)));
-  const pcell=(p,a,cls)=>"<td"+(cls?' class="'+cls+'"':"")+(showP?' data-v="'+a+'" data-p="'+p+'"':"")+">"+(showP?'<div style="font-size:11px;line-height:1.1;color:#e11d48;font-weight:600">'+(p?fmt(p):"–")+"</div>":"")+fmt(a)+"</td>";
-  h+='<div class="cgsec">รายละเอียด '+thM(RCM.m)+' · สี × เบอร์</div>'+(PP?'<div style="margin:2px 0 8px"><button type="button" class="rcv-pj" data-rcpl="1" aria-pressed="'+showP+'">เทียบแผนผลิต: ตัวเลขแดงเล็ก = แผน ('+revName(PP.rev)+')</button></div>':"")+'<div class="scroll"><table class="cgrep"><thead><tr><th>สี</th>'+SIZES.map(z=>"<th>"+z+"</th>").join("")+'<th class="tt">รวม (คู่)</th></tr></thead><tbody>'+
+  const pcell=(p,a,cls)=>"<td"+(cls?' class="'+cls+'"':"")+(showP?' data-v="'+a+'" data-p="'+p+'"':"")+">"+(showP?'<div style="font-size:11px;line-height:1.15;font-weight:600"><span style="color:var(--muted)">'+(p?fmt(p):"–")+"</span> "+(a>p?'<span style="color:#16a34a">+'+fmt(a-p)+"</span>":a<p?'<span style="color:#e11d48">\u2212'+fmt(p-a)+"</span>":(p?'<span style="color:var(--muted)">ครบ</span>':""))+"</div>":"")+fmt(a)+"</td>";
+  h+='<div class="cgsec">รายละเอียด '+thM(RCM.m)+' · สี × เบอร์</div>'+(PP?'<div style="margin:2px 0 8px"><button type="button" class="rcv-pj" data-rcpl="1" aria-pressed="'+showP+'">เทียบแผนผลิต: เทาเล็ก = แผน · เขียว = เกินแผน · แดง = ขาดจากแผน ('+revName(PP.rev)+')</button></div>':"")+'<div class="scroll"><table class="cgrep"><thead><tr><th>สี</th>'+SIZES.map(z=>"<th>"+z+"</th>").join("")+'<th class="tt">รวม (คู่)</th></tr></thead><tbody>'+
     dc.map(r=>{const a=dm[r[0]]||cZ(),p=pk(r[0]);return"<tr><th"+rcRowTip(r,a)+">"+escH(r[1])+"</th>"+a.map((v,i)=>pcell(p[i],v)).join("")+pcell(cT(p),cT(a),"tt")+"</tr>"}).join("")+
     '</tbody><tfoot><tr><th>รวม</th>'+SIZES.map((z,i)=>pcell(dc.reduce((x,r)=>x+pk(r[0])[i],0),dc.reduce((x,r)=>x+(dm[r[0]]||cZ())[i],0))).join("")+pcell(dc.reduce((x,r)=>x+cT(pk(r[0])),0),dc.reduce((x,r)=>x+cT(dm[r[0]]||cZ()),0),"tt")+"</tr></tfoot></table></div>";
   {let cp=rcCmp(RCM.m,dm),pj="";if(cp&&cp.rows.length&&monEnd(RCM.m)>=todayS()){const r=rcPjBuild(cp,dm);cp=r.cp;pj=r.html}h+='<div class="cgsec">เทียบแผนผลิต '+thM(RCM.m)+(cp?" (แผน "+revName(cp.rev)+")":"")+(cp&&cp.proj?" · คาดสิ้นเดือน":"")+"</div>";
