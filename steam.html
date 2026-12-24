@@ -5587,8 +5587,8 @@ function rcMonDraw(){const box=$("rm-body");if(!box)return;const M=rcMonData(),m
     tipC=(r,i,a,p)=>{const key="rc_"+RCM.m+"_"+r[0]+"_"+i,ln=(t,v,st)=>'<div style="display:flex;justify-content:space-between;gap:18px;margin:2px 0"><span>'+t+'</span><b'+(st?' style="'+st+'"':"")+'>'+v+"</b></div>",R0=RD&&RD.R&&RD.R[r[0]]?RD.R[r[0]][i]||0:null;
       let h='<div class="hvt">'+escH(r[1])+" · เบอร์ "+SIZES[i]+" · "+thM(RCM.m)+" (คู่)</div>"+ln("ผลิตแล้ว",fmt(a))+(p?ln("แผน",fmt(p)):"");
       if(R0===null)h+='<div class="note" style="margin:4px 0">ยังไม่มีข้อมูลแผ่นยางที่เหลือ (ต้องมีแผนผลิตของเดือนนี้และข้อมูลแผ่นยางประกอบ)</div>';
-      else{const fp=RD.f||2,fin=a+R0-p;h+=ln("แผ่นยางที่เหลือ",'<span style="color:var(--accent)">'+fmt(R0)+" คู่</span>")+ln("= จำนวนแผ่น",fmt(Math.round(R0/fp*10)/10)+" แผ่น")+
-        (p?ln("ถ้าผลิตหมดจากยางที่เหลือ",(fin>=0?"+":"\u2212")+fmt(Math.abs(fin)),"color:"+(fin>=0?"#16a34a":"#e11d48")):"")}
+      else{const fp=RD.f||2,fin=a+R0-p;h+=ln("แผ่นยางที่เหลือ",'<span style="color:var(--accent)">'+fmt(R0)+" คู่</span>")+
+        (p?ln("ถ้าผลิตหมด จะบวก/ลบจากแผน",(fin>=0?"+":"\u2212")+fmt(Math.abs(fin))+" คู่","color:"+(fin>=0?"#16a34a":"#e11d48")):"")}
       FGHVK[key]=h;return' data-hk="'+key+'" tabindex="0" style="cursor:help"'};
   h+='<div class="cgsec">รายละเอียด '+thM(RCM.m)+' · สี × เบอร์</div>'+(PP?'<div style="margin:2px 0 8px"><button type="button" class="rcv-pj" data-rcpl="1" aria-pressed="'+showP+'">เทียบแผนผลิต: เลขเขียว = เกินแผน · เลขแดง = ขาดจากแผน · ชี้เมาส์ที่ช่องเพื่อดูแผ่นยางที่เหลือ ('+revName(PP.rev)+')</button></div>':"")+'<div class="scroll"><table class="cgrep"><thead><tr><th>สี</th>'+SIZES.map(z=>"<th>"+z+"</th>").join("")+'<th class="tt">รวม (คู่)</th></tr></thead><tbody>'+
     dc.map(r=>{const a=dm[r[0]]||cZ(),p=pk(r[0]);return"<tr><th"+rcRowTip(r,a)+">"+escH(r[1])+"</th>"+a.map((v,i)=>pcell(p[i],v,"",tipC(r,i,v,p[i]))).join("")+pcell(cT(p),cT(a),"tt")+"</tr>"}).join("")+
