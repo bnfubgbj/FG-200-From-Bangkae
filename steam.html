@@ -4645,7 +4645,7 @@ function swDraw(){const box=$("sw-dash");if(!box)return;const D=swAll(),all=Obje
   if(!SWF.f||SWF.f<all[0]||!SWF.mf)SWF.f=all[0];if(!SWF.t||SWF.t>all[all.length-1]||!SWF.mt)SWF.t=all[all.length-1];
   const A=swAgg(SWF.f,SWF.t),thr=SWTHR,warn=A.days.filter(x=>x.y&&x.pct>thr),worst=A.days.filter(x=>x.y).sort((a,b)=>b.pct-a.pct)[0];
   const kp=(k,v,s)=>'<div class="kpi"><div class="k">'+k+'</div><div class="v">'+v+'</div>'+(s?'<div class="k" style="margin-top:2px">'+s+"</div>":"")+"</div>";
-  let h='<div class="row" style="align-items:flex-end;margin-top:6px"><div style="min-width:150px"><span class="lbl">ตั้งแต่วันที่แผนปั๊ม</span><input type="date" id="sw-f" value="'+SWF.f+'"></div><div style="min-width:150px"><span class="lbl">ถึง</span><input type="date" id="sw-t" value="'+SWF.t+'"></div><div style="width:130px"><span class="lbl">เตือนเมื่อ % เกิน</span><input type="number" id="sw-thr" value="'+thr+'" min="0" step="0.5"></div><button class="btn ghost" id="sw-xl" type="button">⬇ ดาวน์โหลด Excel</button></div>';
+  let h='<div class="row" style="align-items:flex-end;margin-top:6px"><div style="min-width:150px"><span class="lbl">ตั้งแต่วันที่แผนปั๊ม</span><input type="date" id="sw-f" value="'+SWF.f+'"></div><div style="min-width:150px"><span class="lbl">ถึง</span><input type="date" id="sw-t" value="'+SWF.t+'"></div><div style="width:130px"><span class="lbl">เตือนเมื่อ % เกิน</span><input type="number" id="sw-thr" value="'+thr+'" min="0" step="0.5"></div><button class="btn ghost" id="sw-xl" type="button">⬇ ดาวน์โหลด Excel</button><button class="btn" id="sw-cmp" type="button">📊 เปรียบเทียบรายเดือน (Excel)</button></div>';
   h+='<div class="kpis" style="margin:12px 0">'+kp("% ลดเบอร์รวม",spf(A.pct),"ของยอดยางนึ่ง "+fmt(A.y)+" แผ่น")+kp("แผ่นที่ลดเบอร์",sf(A.red),"= "+fmt(A.red*2)+" คู่ ที่ไม่ตรงแผน")+kp("จำนวนวัน",A.days.length,warn.length?"เกิน "+thr+"%: "+warn.length+" วัน":"ไม่มีวันที่เกิน "+thr+"%")+kp("วันที่ลดมากสุด",worst?spf(worst.pct):"–",worst?"ปั๊ม "+thD(worst.d):"")+"</div>";
   h+='<h3 style="margin:16px 0 4px;font-size:15px">% ยางลดเบอร์รายวัน</h3><div style="font-size:12px;color:var(--muted);margin-bottom:6px">แท่ง = แผ่นที่ลดเบอร์ ÷ ยอดยางนึ่งของวันนั้น · สีส้ม = เกิน '+thr+'%</div><div style="overflow-x:auto">'+swTrend(A,thr)+"</div>";
   h+='<h3 style="margin:18px 0 4px;font-size:15px">จำนวนแผ่นที่ลดเบอร์รายวัน แยกสี</h3>'+swLeg(A.colors)+'<div style="overflow-x:auto">'+swStack(A)+"</div>";
@@ -4653,7 +4653,7 @@ function swDraw(){const box=$("sw-dash");if(!box)return;const D=swAll(),all=Obje
   h+='<h3 style="margin:18px 0 4px;font-size:15px">สี × เบอร์เดิม (แผ่น)</h3><div style="font-size:12px;color:var(--muted);margin-bottom:6px">ยิ่งเข้มยิ่งลดมาก · วงเล็บ = % ของยอดยางนึ่งสีนั้น</div><div class="scroll">'+swHeat(A)+"</div>";
   h+='<h3 style="margin:18px 0 4px;font-size:15px">รายวัน × สี (% ลดเบอร์)</h3><div style="font-size:12px;color:var(--muted);margin-bottom:6px">ช่องเหลือง = เกิน '+thr+'%</div><div class="scroll">'+swDayTbl(A,thr)+"</div>";
   box.innerHTML=h;
-  $("sw-f").onchange=e=>{SWF.f=e.target.value||SWF.f;SWF.mf=true;swDraw()};$("sw-t").onchange=e=>{SWF.t=e.target.value||SWF.t;SWF.mt=true;swDraw()};$("sw-thr").onchange=e=>{SWTHR=Math.max(0,Number(e.target.value)||0);swDraw()};$("sw-xl").onclick=()=>swExcel(A).catch(err=>swMsg("ส่งออกไม่สำเร็จ: "+(err&&err.message||err),"warn"))}
+  $("sw-f").onchange=e=>{SWF.f=e.target.value||SWF.f;SWF.mf=true;swDraw()};$("sw-t").onchange=e=>{SWF.t=e.target.value||SWF.t;SWF.mt=true;swDraw()};$("sw-thr").onchange=e=>{SWTHR=Math.max(0,Number(e.target.value)||0);swDraw()};$("sw-xl").onclick=()=>swExcel(A).catch(err=>swMsg("ส่งออกไม่สำเร็จ: "+(err&&err.message||err),"warn"));$("sw-cmp").onclick=async()=>{const b=$("sw-cmp");b.disabled=true;b.textContent="กำลังสร้างไฟล์…";try{await swCompare();swMsg("ดาวน์โหลดไฟล์เปรียบเทียบรายเดือนแล้ว","ok")}catch(err){swMsg("เปรียบเทียบไม่สำเร็จ: "+(err&&err.message||err),"warn")}b.disabled=false;b.textContent="📊 เปรียบเทียบรายเดือน (Excel)"}}
 function swLeg(cs){return'<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:2px 0 8px">'+cs.map(k=>'<span><i style="display:inline-block;width:11px;height:11px;border-radius:2px;background:'+swHex(k)+';vertical-align:-1px"></i> '+escH(k)+"</span>").join("")+"</div>"}
 function swTrend(A,thr){const n=A.days.length,W=Math.max(640,n*44+70),H=230,l=44,r=10,t=18,b=34,mx=Math.max(thr*1.3,...A.days.map(x=>x.pct),1),Y=v=>t+(H-t-b)*(1-v/mx),bw=Math.min(30,(W-l-r)/n-8);let g="";
   for(let k=0;k<=4;k++){const v=mx*k/4;g+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(l-5)+'" y="'+(Y(v)+3)+'" text-anchor="end" font-size="10" fill="currentColor" opacity=".7">'+(Math.round(v*10)/10)+"%</text>"}
@@ -4693,6 +4693,52 @@ async function swExcel(A){if(typeof ExcelJS==="undefined")throw new Error("ย�
       [{formula:"SUM(B"+r+":G"+r+")",result:A.col[k].red},{formula:"SUM('ยอดยางรายสี'!"+cj+"2:"+cj+(A.days.length+1)+")",result:A.col[k].y},{formula:"IF(I"+r+">0,H"+r+"/I"+r+",0)",result:A.col[k].y?A.col[k].red/A.col[k].y:0}]));row.getCell(10).numFmt="0.00%"});
   const t=4+A.colors.length,tr=ws.addRow(["รวม"].concat([2,3,4,5,6,7,8,9].map(j=>({formula:"SUM("+L(j)+"4:"+L(j)+(t-1)+")"})),[{formula:"IF(I"+t+">0,H"+t+"/I"+t+",0)",result:A.pct/100}]));tr.font={bold:true};tr.getCell(10).numFmt="0.00%";
   const fn="ยางลดเบอร์_"+A.days[0].d+"_ถึง_"+A.days[A.days.length-1].d+".xlsx";await saveBook(wb,fn)}
+/* ---------- เปรียบเทียบยางลดเบอร์ รายเดือน เทียบแต่ละปี → Excel (รวม / แยกสี / แยกเบอร์ / สี×เบอร์) ---------- */
+async function swCompare(){if(typeof ExcelJS==="undefined")throw new Error("ยังโหลด ExcelJS ไม่เสร็จ");
+  const A=swAgg("",""),thr=SWTHR/100;if(!A.days.length)throw new Error("ยังไม่มีข้อมูลยางลดเบอร์");
+  const MN=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],CL=n=>{let s="";while(n>0){const r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26)}return s},
+    dmy=d=>d?d.slice(8)+"/"+d.slice(5,7)+"/"+d.slice(0,4):"",yr=d=>+d.slice(0,4)+543,mo=d=>+d.slice(5,7),
+    years=[...new Set(A.days.map(x=>yr(x.d)))].sort(),colors=A.colors,q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const R={},S={},tot=(o,k,v)=>{o[k]=(o[k]||0)+v};  // R[y|m|c|s] = แผ่นลด, S[y|m|c] = แผ่นนึ่ง
+  const rr=(y,m,c,s)=>{let t=0;(colors).forEach(k=>{if(c!=null&&k!==c)return;SWO.forEach((z,i)=>{if(s!=null&&z!==s)return;t+=R[[y,m,k,i].join("|")]||0})});return t},
+        ss=(y,m,c)=>{let t=0;colors.forEach(k=>{if(c!=null&&k!==c)return;t+=S[[y,m,k].join("|")]||0});return t};
+  const wb=new ExcelJS.Workbook(),hd=(r,n)=>{r.font={bold:true,color:{argb:"FFFFFFFF"}};r.eachCell({includeEmpty:false},(c,j)=>{if(j<=n){c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF1A56DB"}};c.alignment={horizontal:"center",wrapText:true}}})};
+  const wd=wb.addWorksheet("ข้อมูล");wd.addRow(["ปี (พ.ศ.)","เดือน","วันที่แผนปั๊ม","สี","เบอร์เดิม","แผ่นที่ลดเบอร์"]);hd(wd.getRow(1),6);wd.columns=[{width:10},{width:8},{width:14},{width:18},{width:10},{width:14}];
+  const wy=wb.addWorksheet("ยอดยางนึ่ง");wy.addRow(["ปี (พ.ศ.)","เดือน","วันที่แผนปั๊ม","สี","ยอดยางนึ่ง (แผ่น)"]);hd(wy.getRow(1),5);wy.columns=[{width:10},{width:8},{width:14},{width:18},{width:16}];
+  A.days.forEach(x=>{const y=yr(x.d),m=mo(x.d);A.colors.forEach(k=>{const c=x.c[k];if(!c)return;c.v.forEach((v,i)=>{if(v){wd.addRow([y,m,dmy(x.d),k,SWO[i],v]);tot(R,[y,m,k,i].join("|"),v)}});if(c.y){wy.addRow([y,m,dmy(x.d),k,c.y]);tot(S,[y,m,k].join("|"),c.y)}})});
+  const nD=Math.max(wd.rowCount,2),nY=Math.max(wy.rowCount,2),D=c=>"'ข้อมูล'!$"+c+"$2:$"+c+"$"+nD,Y=c=>"'ยอดยางนึ่ง'!$"+c+"$2:$"+c+"$"+nY;
+  const fR=(y,m,c,s)=>"SUMIFS("+D("F")+","+D("A")+","+y+(m?","+D("B")+","+m:"")+(c!=null?","+D("D")+","+q(c):"")+(s!=null?","+D("E")+","+s:"")+")",
+        fS=(y,m,c)=>"SUMIFS("+Y("E")+","+Y("A")+","+y+(m?","+Y("B")+","+m:"")+(c!=null?","+Y("D")+","+q(c):"")+")";
+  const hl=(ws,ref,tl)=>ws.addConditionalFormatting({ref,rules:[{type:"expression",formulae:["AND(ISNUMBER("+tl+"),"+tl+">"+thr+")"],style:{fill:{type:"pattern",pattern:"solid",bgColor:{argb:"FFFFF200"}}}}]});
+  const bold=r=>{r.font={bold:true}},FILL=r=>r.eachCell(c=>{c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFF2F2F2"}}});
+  // ตาราง เดือน × ปี  (นึ่ง / ลด / %)  สำหรับ รวม หรือ สีเดียว
+  function blockMY(ws,top,label,c){ws.getCell(top,1).value=label;ws.getCell(top,1).font={bold:true,size:12};
+    const h=["เดือน"];years.forEach(y=>h.push(y+" นึ่ง (แผ่น)",y+" ลดเบอร์ (แผ่น)",y+" % ลด"));ws.getRow(top+1).values=h;hd(ws.getRow(top+1),h.length);
+    for(let m=1;m<=12;m++){const r=top+1+m,row=ws.getRow(r),v=[MN[m-1]];years.forEach((y,i)=>{const b=2+i*3,s=ss(y,m,c),d=rr(y,m,c,null);
+        v.push({formula:fS(y,m,c),result:s},{formula:fR(y,m,c,null),result:d},{formula:"IF("+CL(b)+r+">0,"+CL(b+1)+r+"/"+CL(b)+r+",\"\")",result:s>0?d/s:""})});row.values=v;years.forEach((y,i)=>{row.getCell(4+i*3).numFmt="0.00%"})}
+    const tr=top+14,row=ws.getRow(tr),v=["รวมปี"];years.forEach((y,i)=>{const b=2+i*3;let ts=0,td=0;for(let m=1;m<=12;m++){ts+=ss(y,m,c);td+=rr(y,m,c,null)}
+      v.push({formula:"SUM("+CL(b)+(top+2)+":"+CL(b)+(top+13)+")",result:ts},{formula:"SUM("+CL(b+1)+(top+2)+":"+CL(b+1)+(top+13)+")",result:td},{formula:"IF("+CL(b)+tr+">0,"+CL(b+1)+tr+"/"+CL(b)+tr+",\"\")",result:ts>0?td/ts:""})});row.values=v;bold(row);FILL(row);years.forEach((y,i)=>{row.getCell(4+i*3).numFmt="0.00%";hl(ws,CL(4+i*3)+(top+2)+":"+CL(4+i*3)+tr,CL(4+i*3)+(top+2))});
+    return top+17}
+  const setW=(ws,n,f)=>{ws.columns=[{width:f||16}].concat(Array.from({length:n},()=>({width:13})))};
+  const w1=wb.addWorksheet("สรุปรายเดือนเทียบปี",{views:[{state:"frozen",ySplit:3}]});w1.getCell(1,1).value="เปรียบเทียบยางลดเบอร์รายเดือน เทียบแต่ละปี (รวมทุกสี ทุกเบอร์)";w1.getCell(1,1).font={bold:true,size:13};
+  w1.getCell(2,1).value="เดือนนับตามวันที่แผนปั๊ม · 1 แผ่น = 2 คู่ · % ลด = แผ่นที่ลด ÷ ยอดยางนึ่ง · ช่องเหลือง = เกิน "+SWTHR+"%";blockMY(w1,3,"รวมทุกสี ทุกเบอร์",null);setW(w1,years.length*3);
+  const w2=wb.addWorksheet("แยกสี");w2.getCell(1,1).value="แยกตามสี · เดือน × ปี";w2.getCell(1,1).font={bold:true,size:13};let t=3;colors.forEach(k=>{t=blockMY(w2,t,"สี: "+k,k)});setW(w2,years.length*3);
+  // แยกเบอร์: แผ่นลด + % ของที่ลดทั้งเดือน (ยอดนึ่งไม่แยกเบอร์)
+  const w3=wb.addWorksheet("แยกเบอร์");w3.getCell(1,1).value="แยกตามเบอร์เดิมที่ลด · เดือน × ปี";w3.getCell(1,1).font={bold:true,size:13};
+  w3.getCell(2,1).value="ยอดยางนึ่งไม่ได้แยกเบอร์ จึงแสดงแผ่นที่ลด และสัดส่วนของแผ่นที่ลดทั้งหมดในเดือนนั้น";t=4;
+  SWO.forEach(z=>{w3.getCell(t,1).value="เบอร์เดิม "+z+" → "+(z-.5);w3.getCell(t,1).font={bold:true,size:12};const h=["เดือน"];years.forEach(y=>h.push(y+" ลดเบอร์ (แผ่น)",y+" % ของที่ลดทั้งเดือน"));w3.getRow(t+1).values=h;hd(w3.getRow(t+1),h.length);
+    for(let m=1;m<=13;m++){const r=t+1+m,tt=m===13,row=w3.getRow(r),v=[tt?"รวมปี":MN[m-1]];years.forEach((y,i)=>{const b=2+i*2;let d=0,a=0;if(tt){for(let n=1;n<=12;n++){d+=rr(y,n,null,z);a+=rr(y,n,null,null)}}else{d=rr(y,m,null,z);a=rr(y,m,null,null)}
+        v.push(tt?{formula:"SUM("+CL(b)+(t+2)+":"+CL(b)+(t+13)+")",result:d}:{formula:fR(y,m,null,z),result:d},{formula:"IFERROR("+CL(b)+r+"/"+(tt?fR(y,0,null,null):fR(y,m,null,null))+",\"\")",result:a>0?d/a:""})});row.values=v;years.forEach((y,i)=>{row.getCell(3+i*2).numFmt="0.0%"});if(tt){bold(row);FILL(row)}}
+    t+=17});setW(w3,years.length*2);
+  // สี × เบอร์: % ลดรายเดือน (= แผ่นลดของสี×เบอร์ ÷ ยอดนึ่งของสีนั้น) + รวมปี
+  const w4=wb.addWorksheet("สี×เบอร์",{views:[{state:"frozen",xSplit:2,ySplit:3}]});w4.getCell(1,1).value="สี × เบอร์เดิม · % ลดเบอร์รายเดือน เทียบแต่ละปี (แผ่นที่ลด ÷ ยอดยางนึ่งของสีนั้นในเดือนนั้น)";w4.getCell(1,1).font={bold:true,size:13};
+  const h4=["สี","เบอร์เดิม"];years.forEach(y=>{MN.forEach(m=>h4.push(y+" "+m));h4.push(y+" ลดรวม (แผ่น)",y+" % รวมปี")});w4.getRow(3).values=h4;hd(w4.getRow(3),h4.length);
+  let r4=4;colors.forEach(k=>{SWO.forEach((z,zi)=>{const row=w4.getRow(r4),v=[k,z];let c0=3;years.forEach(y=>{for(let m=1;m<=12;m++){const d=rr(y,m,k,z),s=ss(y,m,k);v.push({formula:"IFERROR("+fR(y,m,k,z)+"/"+fS(y,m,k)+",\"\")",result:s>0?d/s:""})}
+        let td=0,ts=0;for(let m=1;m<=12;m++){td+=rr(y,m,k,z);ts+=ss(y,m,k)}v.push({formula:fR(y,0,k,z),result:td},{formula:"IFERROR("+fR(y,0,k,z)+"/"+fS(y,0,k)+",\"\")",result:ts>0?td/ts:""})});
+      row.values=v;let c=3;years.forEach(()=>{for(let m=0;m<12;m++)row.getCell(c+m).numFmt="0.0%";row.getCell(c+13).numFmt="0.0%";c+=14});r4++})});
+  w4.columns=[{width:18},{width:9}].concat(Array.from({length:h4.length-2},()=>({width:11})));
+  if(r4>4){let c=3;years.forEach(()=>{hl(w4,CL(c)+"4:"+CL(c+11)+(r4-1),CL(c)+"4");hl(w4,CL(c+13)+"4:"+CL(c+13)+(r4-1),CL(c+13)+"4");c+=14})}
+  await saveBook(wb,"เปรียบเทียบยางลดเบอร์_รายเดือน_"+years[0]+(years.length>1?"-"+years[years.length-1]:"")+".xlsx")}
 FGPG.sw=()=>{show("x5");fgReveal([],["x-swing"],"ยางลดเบอร์","sw");["x-stk","x-stkrep","x-quo"].forEach(id=>{const e=$(id);if(e)e.hidden=true});swInit();swDraw();{const p=$("x-swing");p.dataset.init="1";p.classList.remove("shut");if(p.firstElementChild)p.firstElementChild.setAttribute("aria-expanded","true")}};
 
 /* ---------- ผลิตจริงเข้าโกดังพี่ชุมพร รายเดือน: 2 ตาราง + เฉลี่ยต่อวัน + นำเข้า Excel ---------- */
